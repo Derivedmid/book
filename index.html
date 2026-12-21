@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10182b">
+<title>Python Turtle — експедиція черепашки</title>
+<style>
+:root{--bg:#0c1324;--panel:#151f35;--panel2:#1c2a45;--line:#30415f;--text:#edf3ff;--muted:#a9b7ce;--mint:#65e0c2;--blue:#91aaff;--gold:#ffd166;--red:#ff8793;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#1c3654 0,transparent 40%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:10px 15px;font-weight:750;background:var(--mint);color:#08231d}button:hover{filter:brightness(1.08)}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#293b5c;color:var(--text);border:1px solid var(--line)}.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}a{color:var(--mint)}.wrap{max-width:1200px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:900;letter-spacing:.06em}.brand span{color:var(--mint)}.chip{font-size:12px;color:var(--mint);border:1px solid #32685e;padding:5px 10px;border-radius:99px}.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}.panel,.hero-card,.task{background:linear-gradient(145deg,#1b2943,#121c30);border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:0 15px 40px #0003}.eyebrow,.tag{font-size:12px;color:var(--mint);font-weight:850;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(34px,5vw,58px);line-height:1.04;margin:12px 0}h2{font-size:25px;margin:0 0 10px}h3{margin:0 0 8px}p{color:var(--muted);margin:8px 0 14px}.hero-art{min-height:250px;border-radius:14px;background:radial-gradient(circle,#2b5270,#172844 65%,#111a2c);display:grid;place-items:center;font-size:112px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.meta span{font-size:12px;color:var(--muted);background:#0d1729;border:1px solid var(--line);border-radius:9px;padding:6px 9px}label{font-size:13px;color:var(--muted)}input[type=text]{display:block;background:#0a1425;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;width:min(100%,380px);margin:7px 0 14px}.layout{display:grid;grid-template-columns:255px 1fr;gap:18px;margin-top:20px}.side{align-self:start;position:sticky;top:14px;padding:17px}.side h3{font-size:13px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.progress{height:8px;border-radius:20px;background:#091222;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--blue));transition:width .25s}.nav{display:grid;gap:6px}.nav button{text-align:left;background:transparent;color:var(--muted);border:1px solid transparent;font-size:13px;padding:9px 10px}.nav button.active{background:#203a50;border-color:#3d756f;color:var(--text)}.nav button.done:after{content:" ✓";color:var(--mint)}.section{display:none}.section.active{display:block}.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:15px}.muted{color:var(--muted)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.info{background:#0e192c;border:1px solid var(--line);border-radius:13px;padding:15px}.info strong{color:var(--text)}code{color:#9df0d9;background:#091425;border-radius:5px;padding:2px 5px;font-family:ui-monospace,monospace}.code{white-space:pre-wrap;background:#081222;border:1px solid #2a3d5b;border-radius:12px;padding:14px;color:#dce8fa;font:13px/1.65 ui-monospace,monospace;overflow:auto}.callout{background:#102d32;border-left:3px solid var(--mint);padding:10px 13px;border-radius:0 9px 9px 0;color:#d0f3eb;margin:13px 0}.task{padding:18px;margin:13px 0}.taskhead{display:flex;justify-content:space-between;gap:10px}.points{font-size:12px;color:var(--gold);white-space:nowrap}.task textarea,.editor textarea{width:100%;min-height:150px;resize:vertical;background:#081222;color:#e5efff;border:1px solid #344866;border-radius:11px;padding:13px;font:13px/1.6 ui-monospace,monospace;margin:9px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.feedback{min-height:23px;font-size:13px;margin-top:8px}.good{color:var(--mint)}.bad{color:var(--red)}.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.location{min-height:145px;text-align:left;background:#101c31;color:var(--text);border:1px solid var(--line);padding:15px;border-radius:14px}.location .emoji{font-size:27px;display:block;margin-bottom:8px}.location small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.location.locked{opacity:.45}.playground{display:grid;grid-template-columns:1fr 1fr;gap:12px}.editor textarea{height:300px;min-height:260px}.canvasbox{background:#fff;border-radius:12px;padding:7px;min-height:300px}.canvasbox canvas{display:block;width:100%;height:285px}.output{background:#081222;color:#cbd8ed;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:45px;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;margin-top:8px}.quiz{background:#0e192c;border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0}.answers{display:grid;gap:7px;margin-top:10px}.answers button{text-align:left;background:#1b2c49;color:var(--text);border:1px solid #344866}.answers button.correct{background:#164137;border-color:var(--mint)}.answers button.wrong{background:#45232d;border-color:var(--red)}.certificate{text-align:center;border:1px dashed #5b8b8a;border-radius:16px;padding:25px;background:#102431}.score{font-size:48px;color:var(--mint);font-weight:900}footer{text-align:center;color:#8090aa;font-size:12px;padding:25px 0}
+@media(max-width:820px){.hero,.layout,.playground{grid-template-columns:1fr}.side{position:static}.map{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:13px}.panel,.hero-card{padding:17px}}@media(max-width:480px){.grid2,.map{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><div class="brand">КОД<span>МАРШРУТ</span> / PYTHON</div><div class="chip">ІНФОРМАТИКА · 7 КЛАС</div></header>
+<section class="hero" id="intro">
+<div class="hero-card"><div class="eyebrow">Інтерактивний вебквест</div><h1>Експедиція<br><span style="color:var(--mint)">Python Turtle</span></h1>
+<p>Пройди навчальні локації, опануй команди черепашки та виконай практичні місії. За кожне завдання отримуй бали й відкривай наступні етапи.</p>
+<div class="meta"><span>5 навчальних локацій</span><span>Практика + тест</span><span>100 балів</span><span>35–45 хв</span></div>
+<label for="student">Ім’я та прізвище учня</label><input id="student" type="text" placeholder="Наприклад, Олена Петренко">
+<button id="startBtn">Розпочати експедицію →</button></div>
+<div class="hero-art" aria-hidden="true">🐢</div></section>
+<div class="layout" id="workspace" hidden>
+<aside class="panel side"><h3>Карта експедиції</h3><div class="progress"><i id="progressbar"></i></div><div id="progressText" class="muted" style="font-size:12px;margin-bottom:12px">0 із 6 локацій</div>
+<nav class="nav" id="nav">
+<button class="active" data-go="map">🗺 Карта маршруту</button>
+<button data-go="theory">01 · Командний пункт</button>
+<button data-go="mission1">02 · Стежка команд</button>
+<button data-go="mission2">03 · Геометрична галявина</button>
+<button data-go="mission3">04 · Лабораторія циклів</button>
+<button data-go="mission4">05 · Координатна станція</button>
+<button data-go="mission5">06 · Творча майстерня</button>
+<button data-go="final">🏁 Фініш</button></nav>
+<div class="info" style="margin-top:15px"><div class="muted" style="font-size:12px">ТВОЇ БАЛИ</div><div style="font-size:30px;font-weight:900;color:var(--gold)" id="score">0 / 100</div><div class="muted" id="playerName" style="font-size:12px"></div></div>
+</aside>
+<main class="panel content">
+<section class="section active" id="map"><div class="head"><div><div class="tag">Навігація</div><h2>Карта експедиції</h2><p>Обирай відкриту локацію. Щоб перейти далі, виконай завдання попереднього етапу.</p></div></div>
+<div class="map" id="mapGrid">
+<button class="location" data-go="theory"><span class="emoji">🧭</span><strong>Командний пункт</strong><small>Основні команди Turtle</small></button>
+<button class="location locked" data-go="mission1"><span class="emoji">🌲</span><strong>Стежка команд</strong><small>Перші рухи черепашки</small></button>
+<button class="location locked" data-go="mission2"><span class="emoji">📐</span><strong>Геометрична галявина</strong><small>Кути та багатокутники</small></button>
+<button class="location locked" data-go="mission3"><span class="emoji">🔁</span><strong>Лабораторія циклів</strong><small>Повторення команд</small></button>
+<button class="location locked" data-go="mission4"><span class="emoji">🎯</span><strong>Координатна станція</strong><small>Позиціювання та колір</small></button>
+<button class="location locked" data-go="mission5"><span class="emoji">🎨</span><strong>Творча майстерня</strong><small>Власний малюнок</small></button>
+</div><div class="callout">Підказка: Python Turtle зазвичай запускають у середовищі Python. На цій сторінці є навчальна перевірка коду та візуальний тренажер для команд, які вивчаємо.</div></section>
+<section class="section" id="theory"><div class="head"><div><div class="tag">Локація 01 · Теорія</div><h2>Командний пункт</h2><p>Познайомся з інструментами, якими керують черепашкою.</p></div></div>
+<div class="grid2">
+<div class="info"><strong>Створення виконавця</strong><pre class="code">import turtle
+t = turtle.Turtle()</pre><p>Модуль <code>turtle</code> містить команди для малювання. Змінна <code>t</code> зберігає об’єкт черепашки.</p></div>
+<div class="info"><strong>Рух і поворот</strong><pre class="code">t.forward(100)
+t.backward(50)
+t.right(90)
+t.left(45)</pre><p>Відстань задається в умовних кроках, кут повороту — у градусах.</p></div>
+<div class="info"><strong>Перо та колір</strong><pre class="code">t.penup()
+t.goto(50, 30)
+t.pendown()
+t.color("blue")
+t.pensize(4)</pre><p><code>penup()</code> піднімає перо, <code>pendown()</code> знову малює лінію.</p></div>
+<div class="info"><strong>Цикл for</strong><pre class="code">for i in range(4):
+    t.forward(100)
+    t.right(90)</pre><p>Цикл повторює команди. Тут черепашка малює квадрат із чотирма сторонами.</p></div>
+</div>
+<div class="callout">Для правильного квадрата потрібно чотири рази пройти однакову відстань і повернути на 90°. Для правильного трикутника зовнішній кут повороту становить 120°.</div>
+<button onclick="complete('theory',10,'Теорію опрацьовано. Відкрито наступну локацію.')">Зрозуміло, перейти далі · +10 балів</button><div class="feedback" id="fb-theory"></div></section>
+<section class="section" id="mission1"><div class="head"><div><div class="tag">Локація 02 · Практика</div><h2>Стежка команд</h2><p>Розстав команди в правильному порядку, щоб черепашка намалювала ламану лінію.</p></div><div class="points">15 балів</div></div>
+<div class="task"><h3>Місія 1. Три відрізки</h3><p>Доповни код: рух уперед на 80 кроків, поворот праворуч на 90°, рух на 50 кроків, поворот ліворуч на 45°, рух на 70 кроків.</p>
+<textarea id="code1">import turtle
+t = turtle.Turtle()
+
+t.forward(80)
+# додай команди нижче</textarea>
+<div class="actions"><button onclick="check1()">Перевірити код</button><button class="secondary" onclick="showExample(1)">Показати приклад</button><button class="ghost" onclick="resetCode(1)">Скинути</button></div><div class="feedback" id="fb1"></div></div>
+<div class="info"><strong>Потрібні команди:</strong> <code>t.right(90)</code>, <code>t.forward(50)</code>, <code>t.left(45)</code>, <code>t.forward(70)</code>.</div></section>
+<section class="section" id="mission2"><div class="head"><div><div class="tag">Локація 03 · Геометрія</div><h2>Геометрична галявина</h2><p>Використай повторення, щоб намалювати правильний багатокутник.</p></div><div class="points">15 балів</div></div>
+<div class="task"><h3>Місія 2. Квадрат за допомогою циклу</h3><p>Створи квадрат зі стороною 100 кроків. У циклі має бути чотири повторення. Не забудь про відступи всередині циклу.</p>
+<textarea id="code2">import turtle
+t = turtle.Turtle()
+
+for i in range(4):
+    # команди для сторони квадрата</textarea>
+<div class="actions"><button onclick="check2()">Перевірити код</button><button class="secondary" onclick="showExample(2)">Показати приклад</button><button class="ghost" onclick="resetCode(2)">Скинути</button></div><div class="feedback" id="fb2"></div></div>
+<div class="callout">Підказка: після кожної сторони квадрата черепашка повертає праворуч на 90°.</div></section>
+<section class="section" id="mission3"><div class="head"><div><div class="tag">Локація 04 · Алгоритми</div><h2>Лабораторія циклів</h2><p>Цикли допомагають скорочувати код і створювати повторювані візерунки.</p></div><div class="points">15 балів</div></div>
+<div class="task"><h3>Місія 3. Восьмикутник</h3><p>Напиши цикл, який малює правильний восьмикутник зі стороною 60 кроків. Скільки градусів має становити поворот?</p>
+<textarea id="code3">import turtle
+t = turtle.Turtle()
+
+for i in range(8):
+    # рух і поворот</textarea>
+<div class="actions"><button onclick="check3()">Перевірити код</button><button class="secondary" onclick="showExample(3)">Показати приклад</button><button class="ghost" onclick="resetCode(3)">Скинути</button></div><div class="feedback" id="fb3"></div></div>
+<div class="info"><strong>Обчислення кута:</strong> повний оберт — 360°. Для правильного восьмикутника: <code>360 / 8 = 45°</code>.</div></section>
+<section class="section" id="mission4"><div class="head"><div><div class="tag">Локація 05 · Координати</div><h2>Координатна станція</h2><p>Перемісти черепашку в задану точку та зміни колір лінії.</p></div><div class="points">15 балів</div></div>
+<div class="task"><h3>Місія 4. Подорож до точки</h3><p>Постав черепашку в координати (80, 50) без малювання лінії, опусти перо та встанови зелений колір.</p>
+<textarea id="code4">import turtle
+t = turtle.Turtle()
+
+# перемісти черепашку в потрібну точку
+# встанови зелений колір</textarea>
+<div class="actions"><button onclick="check4()">Перевірити код</button><button class="secondary" onclick="showExample(4)">Показати приклад</button><button class="ghost" onclick="resetCode(4)">Скинути</button></div><div class="feedback" id="fb4"></div></div>
+<div class="callout">Пам’ятай послідовність: підняти перо → перейти в точку → опустити перо → обрати колір.</div></section>
+<section class="section" id="mission5"><div class="head"><div><div class="tag">Локація 06 · Творчість</div><h2>Творча майстерня</h2><p>Створи власний малюнок. Обери завдання та перевір, чи використав потрібні команди.</p></div><div class="points">20 балів</div></div>
+<div class="grid2">
+<div class="info"><strong>Рівень А · Сонце</strong><p>Намалюй сонце: коло та щонайменше 8 променів. Використай цикл.</p></div>
+<div class="info"><strong>Рівень Б · Орнамент</strong><p>Створи візерунок із повторюваних фігур. Використай цикл у циклі або кілька циклів.</p></div>
+</div>
+<div class="task"><h3>Твій код</h3><textarea id="code5">import turtle
+t = turtle.Turtle()
+t.speed(0)
+
+# створи власний малюнок</textarea>
+<div class="actions"><button onclick="check5()">Перевірити умови</button><button class="secondary" onclick="showExample(5)">Завантажити приклад сонця</button><button class="ghost" onclick="resetCode(5)">Очистити</button></div><div class="feedback" id="fb5"></div></div>
+<div class="callout">Перевірка аналізує наявність потрібних команд у коді. Щоб побачити малюнок, запусти його у Python IDLE, Thonny або іншому середовищі з модулем turtle.</div></section>
+<section class="section" id="final"><div class="tag">Завершення</div><h2>Фініш експедиції</h2><p>Перевір знання та переглянь результат проходження вебквесту.</p>
+<div id="quizArea">
+<div class="quiz"><strong>1. Яка команда переміщує черепашку вперед?</strong><div class="answers"><button data-q="0" data-a="0">t.right(100)</button><button data-q="0" data-a="1">t.forward(100)</button><button data-q="0" data-a="2">t.circle(100)</button></div></div>
+<div class="quiz"><strong>2. Який оператор створює цикл із 4 повторень?</strong><div class="answers"><button data-q="1" data-a="0">for i in range(4):</button><button data-q="1" data-a="1">if i == 4:</button><button data-q="1" data-a="2">repeat(4)</button></div></div>
+<div class="quiz"><strong>3. Яка команда повертає черепашку праворуч?</strong><div class="answers"><button data-q="2" data-a="0">t.left(90)</button><button data-q="2" data-a="1">t.backward(90)</button><button data-q="2" data-a="2">t.right(90)</button></div></div>
+<div class="quiz"><strong>4. Для чого потрібна команда penup()?</strong><div class="answers"><button data-q="3" data-a="0">Підняти перо, щоб рухатися без малювання</button><button data-q="3" data-a="1">Змінити колір пера</button><button data-q="3" data-a="2">Намалювати коло</button></div></div>
+<div class="quiz"><strong>5. Який кут повороту потрібен для правильного трикутника?</strong><div class="answers"><button data-q="4" data-a="0">90°</button><button data-q="4" data-a="1">120°</button><button data-q="4" data-a="2">180°</button></div></div>
+<button id="checkQuiz">Перевірити відповіді</button><div class="feedback" id="quizFeedback"></div></div>
+<div id="result" hidden class="certificate"><div class="eyebrow">Результат експедиції</div><div class="score" id="finalScore">0 / 100</div><h2 id="finalTitle">Експедицію завершено!</h2><p id="finalText"></p><button onclick="downloadReport()">Завантажити звіт CSV</button> <button class="secondary" onclick="window.print()">Друкувати результат</button></div>
+</section>
+</main></div><footer>Навчальний вебквест · Python Turtle · 7 клас</footer></div>
+<script>
+const examples={
+1:'import turtle\nt = turtle.Turtle()\n\nt.forward(80)\nt.right(90)\nt.forward(50)\nt.left(45)\nt.forward(70)',
+2:'import turtle\nt = turtle.Turtle()\n\nfor i in range(4):\n    t.forward(100)\n    t.right(90)',
+3:'import turtle\nt = turtle.Turtle()\n\nfor i in range(8):\n    t.forward(60)\n    t.right(45)',
+4:'import turtle\nt = turtle.Turtle()\n\nt.penup()\nt.goto(80, 50)\nt.pendown()\nt.color("green")',
+5:'import turtle\nt = turtle.Turtle()\nt.speed(0)\nt.color("orange")\nt.circle(45)\n\nfor i in range(8):\n    t.penup()\n    t.goto(0, 0)\n    t.setheading(i * 45)\n    t.forward(50)\n    t.pendown()\n    t.forward(35)'
+};
+const defaults={1:'import turtle\nt = turtle.Turtle()\n\nt.forward(80)\n# додай команди нижче',2:'import turtle\nt = turtle.Turtle()\n\nfor i in range(4):\n    # команди для сторони квадрата',3:'import turtle\nt = turtle.Turtle()\n\nfor i in range(8):\n    # рух і поворот',4:'import turtle\nt = turtle.Turtle()\n\n# перемісти черепашку в потрібну точку\n# встанови зелений колір',5:'import turtle\nt = turtle.Turtle()\nt.speed(0)\n\n# створи власний малюнок'};
+const tasks={theory:10,mission1:15,mission2:15,mission3:15,mission4:15,mission5:20};
+const order=['theory','mission1','mission2','mission3','mission4','mission5'];
+let completed=new Set(),score=0,answers={},player='';
+const $=id=>document.getElementById(id);
+function startLesson(){player=$('student').value.trim()||'Учень 7 класу';$('intro').hidden=true;$('workspace').hidden=false;$('playerName').textContent=player;show('map');}
+$('startBtn').addEventListener('click',startLesson);
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id));if(id==='map')renderMap();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.go;if(id==='map'||id==='final'||unlocked(id))show(id);else alert('Спочатку заверши попередню локацію.');}));
+function unlocked(id){let i=order.indexOf(id);return i<0||i===0||completed.has(order[i-1]);}
+function complete(id,pts,msg){if(!completed.has(id)){completed.add(id);score+=pts;}$('score').textContent=score+' / 100';$('fb-'+id).textContent=msg;$('fb-'+id).className='feedback good';updateProgress();renderMap();}
+function updateProgress(){let n=completed.size;$('progressbar').style.width=(n/6*100)+'%';$('progressText').textContent=n+' із 6 локацій завершено';}
+function renderMap(){document.querySelectorAll('.location').forEach(b=>{const id=b.dataset.go;const i=order.indexOf(id);const open=i===0||completed.has(order[i-1]);b.classList.toggle('locked',!open);b.style.borderColor=completed.has(id)?'#65e0c2':'';});}
+function fb(id,msg,ok){$(id).textContent=msg;$(id).className='feedback '+(ok?'good':'bad');}
+function showExample(n){$('code'+n).value=examples[n];}
+function resetCode(n){$('code'+n).value=defaults[n];$('fb'+n).textContent='';}
+function check1(){let c=$('code1').value;let ok=/forward\s*\(\s*80\s*\)/.test(c)&&/right\s*\(\s*90\s*\)/.test(c)&&/forward\s*\(\s*50\s*\)/.test(c)&&/left\s*\(\s*45\s*\)/.test(c)&&/forward\s*\(\s*70\s*\)/.test(c);if(ok)complete('mission1',15,'Усі потрібні команди знайдено. Стежку пройдено!');else fb('fb1','Перевір послідовність рухів: 80 → праворуч 90° → 50 → ліворуч 45° → 70.',false);}
+function check2(){let c=$('code2').value;let ok=/for\s+\w+\s+in\s+range\s*\(\s*4\s*\)\s*:/.test(c)&&/forward\s*\(\s*100\s*\)/.test(c)&&/right\s*\(\s*90\s*\)/.test(c);if(ok)complete('mission2',15,'Цикл і команди для квадрата є. Геометричну місію виконано!');else fb('fb2','Потрібні for i in range(4):, t.forward(100) і t.right(90) усередині циклу.',false);}
+function check3(){let c=$('code3').value;let ok=/for\s+\w+\s+in\s+range\s*\(\s*8\s*\)\s*:/.test(c)&&/forward\s*\(\s*60\s*\)/.test(c)&&/right\s*\(\s*45\s*\)/.test(c);if(ok)complete('mission3',15,'Восьмикутник описано правильно: 8 сторін і поворот 45°!');else fb('fb3','Перевір: range(8), forward(60), right(45). Команди мають бути в тілі циклу.',false);}
+function check4(){let c=$('code4').value;let ok=/penup\s*\(\s*\)/.test(c)&&/goto\s*\(\s*80\s*,\s*50\s*\)/.test(c)&&/pendown\s*\(\s*\)/.test(c)&&/color\s*\(\s*["']green["']\s*\)/i.test(c);if(ok)complete('mission4',15,'Координати, перо та колір задано. Станцію пройдено!');else fb('fb4','Додай penup(), goto(80, 50), pendown() і color("green").',false);}
+function check5(){let c=$('code5').value;let hasLoop=/for\s+\w+\s+in\s+range\s*\(/.test(c),hasDraw=/forward\s*\(|circle\s*\(/.test(c),hasTurtle=/turtle\.Turtle\s*\(/.test(c);if(hasLoop&&hasDraw&&hasTurtle)complete('mission5',20,'У коді є створення Turtle, цикл і команда малювання. Творчу місію зараховано!');else fb('fb5','Додай створення Turtle, цикл for та команду forward() або circle().',false);}
+document.querySelectorAll('.answers button').forEach(b=>b.addEventListener('click',()=>{let q=Number(b.dataset.q);answers[q]=Number(b.dataset.a);b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');}));
+$('checkQuiz').addEventListener('click',()=>{if(Object.keys(answers).length!==5){$('quizFeedback').textContent='Обери по одній відповіді на кожне запитання.';return;}let key=[1,0,2,0,1],right=0;document.querySelectorAll('.answers').forEach((box,i)=>{box.querySelectorAll('button').forEach(b=>{b.classList.remove('correct','wrong');if(Number(b.dataset.a)===key[i])b.classList.add('correct');else if(Number(b.dataset.a)===answers[i])b.classList.add('wrong');});if(answers[i]===key[i])right++;});let pts=right*2;if(!completed.has('quiz')){score+=pts;completed.add('quiz');}$('score').textContent=score+' / 100';$('quizFeedback').textContent='Правильних відповідей: '+right+' із 5. Нараховано '+pts+' балів.';$('quizFeedback').className='feedback '+(right>=3?'good':'bad');$('finalScore').textContent=score+' / 100';$('finalText').textContent=player+'. Правильних відповідей у тесті: '+right+' із 5. Завершені локації: '+completed.size+' із 6.';$('finalTitle').textContent=score>=80?'Відмінна робота!':score>=50?'Експедицію завершено!':'Є що повторити. Спробуй ще раз!';$('result').hidden=false;});
+function downloadReport(){let rows=[['Учень','Бали','Завершені локації','Дата'],[player,score,completed.size,new Date().toLocaleDateString('uk-UA')]];let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='python-turtle-result.csv';a.click();URL.revokeObjectURL(a.href);}
+</script></body></html>
