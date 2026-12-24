@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172b">
+<title>Операція micro:bit — інтерактивний квест</title>
+<style>
+:root{--bg:#10172b;--panel:#19233d;--panel2:#202d4a;--line:#344463;--text:#f4f7ff;--muted:#aab7d2;--cyan:#58d7e8;--yellow:#ffd166;--green:#74dfa0;--pink:#ff8eaa;--blue:#77a8ff;--purple:#b69cff;--orange:#ffae70;--radius:22px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 4%,rgba(88,215,232,.14),transparent 30%),radial-gradient(ellipse at 88% 0%,rgba(182,156,255,.12),transparent 26%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.app{max-width:1120px;margin:0 auto;padding:22px 24px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.02em}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#60ddec,#5796ff);display:grid;place-items:center;color:#10172b;font-size:21px;box-shadow:0 8px 24px #58d7e833}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.toplink,.ghost-btn{border:1px solid var(--line);border-radius:999px;background:#17223a;color:var(--text);padding:10px 15px;text-decoration:none;font-size:13px;font-weight:700;transition:.2s}
+.toplink:hover,.ghost-btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.score-pill{border:1px solid #3b5873;background:#172c43;color:var(--cyan);border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px}
+main{min-height:580px}
+.panel{background:linear-gradient(145deg,rgba(31,45,73,.96),rgba(24,34,57,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 22px 70px #050a1680}
+.hero{position:relative;overflow:hidden;padding:clamp(24px,5vw,54px);display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #58d7e81c;border-radius:50%;right:-110px;top:-150px;box-shadow:0 0 0 34px #58d7e80a,0 0 0 70px #58d7e807;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:900;margin-bottom:16px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(38px,6vw,68px);line-height:.99;letter-spacing:-.055em;margin:0 0 18px;max-width:650px}
+h1 span{color:var(--cyan)}
+.lead{color:#c5d0e5;font-size:17px;line-height:1.65;max-width:590px;margin:0 0 24px}
+.meta-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.meta{font-size:12px;color:#d5e0f5;background:#ffffff0b;border:1px solid #ffffff16;border-radius:999px;padding:8px 12px}
+.primary-btn{border:0;border-radius:14px;background:linear-gradient(110deg,#66e0e9,#82b5ff);color:#111a2c;font-weight:900;padding:14px 20px;box-shadow:0 10px 30px #58d7e82b;transition:.2s}
+.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.primary-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.secondary-btn{border:1px solid var(--line);border-radius:14px;background:#182640;color:var(--text);font-weight:800;padding:12px 17px}
+.secondary-btn:hover{border-color:var(--cyan)}
+.input-wrap{max-width:390px;margin:0 0 14px}
+.input-wrap label{display:block;font-size:13px;font-weight:800;margin-bottom:8px;color:#dce7f8}
+.name-input{width:100%;background:#0e172b;color:white;border:1px solid #405477;border-radius:12px;padding:14px 15px;outline:none}
+.name-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #58d7e822}
+.helper{color:var(--muted);font-size:12px;line-height:1.5;margin-top:11px}
+.device-wrap{display:grid;place-items:center;position:relative;z-index:1;min-height:300px}
+.device{width:min(100%,295px);aspect-ratio:1.1/1;background:linear-gradient(145deg,#ef5b63,#bb314d);border:8px solid #ff8d87;border-radius:34px;box-shadow:0 22px 40px #080d1c88,inset 0 -8px 0 #7d263e;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(4deg);position:relative}
+.device:before,.device:after{content:"";position:absolute;top:46%;width:16px;height:16px;border-radius:50%;background:#ffd166;border:4px solid #a42c45;box-shadow:0 0 0 3px #ffd16644}
+.device:before{left:18px}.device:after{right:18px}
+.led-grid{display:grid;grid-template-columns:repeat(5,15px);gap:9px;margin:8px 0}
+.led{width:15px;height:15px;border-radius:4px;background:#ffb2a1;box-shadow:0 0 10px #ffbf9a;opacity:.95}
+.led.off{opacity:.19;box-shadow:none}
+.device-label{font-size:11px;font-weight:900;letter-spacing:.2em;color:#ffe5df;margin-top:13px}
+.device-caption{position:absolute;bottom:-23px;right:2px;background:#182640;border:1px solid var(--line);padding:9px 13px;border-radius:12px;font-size:11px;color:#cad7ee;transform:rotate(-4deg)}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:6px 0 20px}
+.page-head h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em;margin:0 0 7px}
+.page-head p{margin:0;color:var(--muted);line-height:1.55}
+.progress-card{min-width:185px;background:#17243c;border:1px solid var(--line);padding:13px 15px;border-radius:16px}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:9px}
+.progress-label strong{color:var(--text)}
+.progress-track{height:8px;border-radius:99px;background:#0c1426;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:99px;transition:width .25s}
+.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.zone-card{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,#1b2945,#172139);padding:20px;text-align:left;color:var(--text);min-height:184px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.zone-card:not(:disabled):hover{transform:translateY(-3px);border-color:var(--zone);box-shadow:0 14px 34px #050a165e}
+.zone-card:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.55)}
+.zone-card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-62px;top:-85px;background:var(--zone);opacity:.1}
+.zone-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}
+.zone-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:color-mix(in srgb,var(--zone) 18%,#15223b);font-size:25px;border:1px solid color-mix(in srgb,var(--zone) 45%,transparent)}
+.zone-status{font-size:11px;color:var(--muted);background:#0e172b88;border:1px solid #ffffff16;border-radius:999px;padding:7px 10px}
+.zone-card h3{font-size:20px;margin:18px 0 5px;position:relative}
+.zone-card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0;max-width:370px;position:relative}
+.zone-foot{display:flex;align-items:center;justify-content:space-between;color:#dce7f8;font-size:12px;font-weight:800;margin-top:17px;position:relative}
+.zone-mini-track{height:5px;width:76px;background:#0b1425;border-radius:99px;overflow:hidden}
+.zone-mini-track span{display:block;height:100%;background:var(--zone);border-radius:99px}
+.task-panel{padding:clamp(20px,4vw,34px)}
+.back-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.back-link{border:0;background:transparent;color:var(--muted);padding:7px 0;font-weight:800}
+.back-link:hover{color:var(--cyan)}
+.task-kicker{font-size:11px;color:var(--cyan);letter-spacing:.13em;text-transform:uppercase;font-weight:900;margin-bottom:10px}
+.task-title{font-size:clamp(25px,4vw,37px);letter-spacing:-.04em;margin:0 0 10px}
+.task-prompt{color:#d4deef;font-size:16px;line-height:1.65;margin:0 0 22px;max-width:820px}
+.note{display:flex;gap:11px;align-items:flex-start;background:#0e1b30;border:1px solid #344765;border-radius:14px;padding:13px 15px;color:#c7d5ec;font-size:13px;line-height:1.55;margin:0 0 20px}
+.note strong{color:var(--text)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;min-height:70px;border:1px solid #3a4c6d;border-radius:15px;background:#17243c;color:var(--text);padding:12px 14px;transition:.18s}
+.choice:hover{border-color:var(--cyan);background:#1b2d49}
+.choice:focus-visible,.block-choice:focus-visible,button:focus-visible{outline:3px solid #58d7e8;outline-offset:3px}
+.choice .letter{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#263957;color:var(--cyan);font-weight:900;font-size:12px;flex:0 0 auto}
+.choice .choice-label{font-size:14px;font-weight:800;line-height:1.4}
+.block-tag{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#172139;background:var(--block-color,#80d4dd);border-radius:6px;padding:5px 7px;display:inline-block;margin-bottom:5px}
+.choice-copy{display:flex;flex-direction:column;align-items:flex-start}
+.choice.wrong{border-color:var(--pink);background:#442638}
+.sequence-area{background:#111b30;border:1px solid #354766;border-radius:16px;padding:17px;margin-bottom:18px}
+.sequence-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.sequence-head strong{font-size:13px}
+.sequence-head span{font-size:11px;color:var(--muted)}
+.sequence-slots{display:flex;gap:8px;flex-wrap:wrap;min-height:51px}
+.sequence-slot{border:1px dashed #52617c;border-radius:10px;min-width:115px;min-height:46px;display:grid;place-items:center;padding:7px 10px;color:#8392ad;font-size:11px;text-align:center}
+.sequence-slot.filled{border-style:solid;background:#1d3150;color:white;font-weight:800}
+.sequence-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px}
+.block-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.block-choice{border:0;border-radius:10px 16px 16px 10px;background:var(--block-color);color:#111a2c;min-height:76px;padding:12px;text-align:left;font-weight:900;font-size:13px;box-shadow:inset 0 -4px #0000001c;position:relative;transition:.15s}
+.block-choice:before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:5px;background:#ffffff66;border-radius:0 5px 5px 0}
+.block-choice:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.block-choice small{display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+.feedback{margin-top:17px;padding:14px 16px;border-radius:13px;font-size:13px;line-height:1.55;display:none}
+.feedback.show{display:block}
+.feedback.bad{background:#492b3b;border:1px solid #a95175;color:#ffe0ea}
+.feedback.good{background:#173e3a;border:1px solid #438c79;color:#d9fff0}
+.hint{margin-top:18px}
+.hint summary{color:var(--yellow);font-size:13px;font-weight:800;cursor:pointer}
+.hint p{color:var(--muted);font-size:13px;line-height:1.6;margin:9px 0 0}
+.task-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.task-count{font-size:12px;color:var(--muted)}
+.success-panel{padding:clamp(28px,5vw,52px);text-align:center;max-width:720px;margin:28px auto}
+.success-icon{width:84px;height:84px;margin:0 auto 20px;border-radius:26px;background:#1c493f;color:var(--green);display:grid;place-items:center;font-size:40px;border:1px solid #438c79}
+.success-panel h2{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:0 0 12px}
+.success-panel p{color:#c3d0e7;line-height:1.65;margin:0 auto 24px;max-width:520px}
+.result-hero{padding:34px;text-align:center;margin-bottom:18px}
+.result-score{font-size:clamp(50px,9vw,84px);font-weight:950;letter-spacing:-.07em;color:var(--cyan);line-height:1}
+.result-caption{color:var(--muted);font-size:13px;margin-top:8px}
+.result-zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.result-zone{background:#17243c;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}
+.result-zone strong{display:block;font-size:13px;margin-bottom:5px}
+.result-zone span{font-size:12px;color:var(--muted)}
+.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.footer{border-top:1px solid #ffffff14;margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8291ad;font-size:11px}
+.hidden{display:none!important}
+@media(max-width:760px){.app{padding:15px 14px 34px}.hero{grid-template-columns:1fr;padding:27px}.device-wrap{min-height:240px}.device{width:230px}.map-grid{gap:11px}.zone-card{padding:15px;min-height:180px}.zone-card h3{font-size:17px}.page-head{align-items:flex-start;flex-direction:column}.progress-card{width:100%}.block-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.topbar{align-items:flex-start}.brand{font-size:13px}.toplink{font-size:11px;padding:9px 10px}.score-pill{display:none}.hero{padding:23px 19px}.lead{font-size:15px}.device-wrap{min-height:215px}.device{width:205px}.led-grid{grid-template-columns:repeat(5,12px);gap:7px}.led{width:12px;height:12px}.map-grid,.choices,.result-zones{grid-template-columns:1fr}.zone-card{min-height:155px}.task-panel{padding:19px}.choices{gap:9px}.choice{min-height:62px}.block-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sequence-slot{min-width:calc(50% - 5px)}.task-bottom{align-items:flex-start;flex-direction:column}.task-bottom button{width:100%}.footer{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">▦</div><div>MICRO:BIT LAB<small>інтерактивна місія</small></div></div>
+  <div class="top-actions"><a class="toplink" href="https://makecode.microbit.org/" target="_blank" rel="noopener noreferrer">Відкрити MakeCode ↗</a><div class="score-pill" id="topScore">✦ 0 / 12</div></div>
+</header>
+<main id="app"></main>
+<footer class="footer"><span>Операція micro:bit · блокове програмування</span><span>Прогрес зберігається в цьому браузері</span></footer>
+</div>
+<script>
+(function(){
+"use strict";
+const KEY="microbit-expedition-v1";
+const COLORS={basic:"#70d9e2",input:"#ffcb72",loops:"#b99bff",radio:"#8fe0a7",logic:"#ff9bb5"};
+const zones=[
+ {title:"Світлодіодна лабораторія",subtitle:"Піктограми та екран 5 × 5",icon:"▦",color:"#5bd8e5",tasks:[
+  {title:"Екран micro:bit",type:"choice",prompt:"На micro:bit є світлодіодний екран. Скільки маленьких світлодіодів утворюють його сітку?",options:[{label:"25 світлодіодів (5 × 5)",tag:"екран",color:COLORS.basic,correct:true},{label:"16 світлодіодів (4 × 4)",tag:"екран",color:COLORS.basic},{label:"100 світлодіодів (10 × 10)",tag:"екран",color:COLORS.basic}],hint:"Порахуй рядки та стовпчики: їх по п'ять.",success:"Правильно! Сітка має 5 рядків і 5 стовпчиків."},
+  {title:"Покажи значок",type:"choice",prompt:"Потрібно вивести на екран готове зображення серця. Який блок MakeCode для цього підходить?",options:[{label:"показати значок",tag:"Основні",color:COLORS.basic,correct:true},{label:"пауза (мс)",tag:"Основні",color:COLORS.basic},{label:"очистити екран",tag:"Основні",color:COLORS.basic}],hint:"Шукай блок у категорії «Основні» (Basic), який показує піктограму.",success:"Так! Блок «показати значок» виводить вибрану піктограму."},
+  {title:"Перша послідовність",type:"sequence",prompt:"Збери алгоритм: під час запуску покажи серце, зачекай пів секунди, а потім очисти екран. Натискай блоки в правильному порядку.",steps:["start","heart","pause","clear"],blocks:[{id:"clear",label:"очистити екран",tag:"Основні",color:COLORS.basic},{id:"heart",label:"показати значок: серце",tag:"Основні",color:COLORS.basic},{id:"buttonA",label:"коли натиснуто A",tag:"Ввід",color:COLORS.input},{id:"pause",label:"пауза: 500 мс",tag:"Основні",color:COLORS.basic},{id:"start",label:"під час запуску",tag:"Основні",color:COLORS.basic}],hint:"Спочатку розмісти подію запуску. Після неї додай команди в тому порядку, у якому вони мають виконатися.",success:"Чудово! Алгоритм послідовно показує серце, робить паузу й очищує екран."}
+ ]},
+ {title:"Кнопкова станція",subtitle:"Кнопки A і B та реакція пристрою",icon:"●",color:"#ffbd69",tasks:[
+  {title:"Кнопка A",type:"choice",prompt:"Потрібно запустити команди саме після натискання кнопки A. Яку подію потрібно використати?",options:[{label:"коли натиснуто кнопку A",tag:"Ввід",color:COLORS.input,correct:true},{label:"під час запуску",tag:"Основні",color:COLORS.basic},{label:"постійно",tag:"Цикли",color:COLORS.loops}],hint:"Ця подія має спрацьовувати лише тоді, коли користувач натискає кнопку A.",success:"Правильно! Подія кнопки A запускає вкладені команди після натискання."},
+  {title:"Покажи число",type:"choice",prompt:"Після натискання кнопки потрібно вивести на екран число 7. Який блок обрати?",options:[{label:"показати число 7",tag:"Основні",color:COLORS.basic,correct:true},{label:"показати значок 7",tag:"Основні",color:COLORS.basic},{label:"пауза 7 мс",tag:"Основні",color:COLORS.basic}],hint:"Потрібен блок, який виводить саме числове значення.",success:"Так! Блок «показати число» виводить число на світлодіодний екран."},
+  {title:"Реакція на натискання",type:"sequence",prompt:"Збери алгоритм: коли натиснуто кнопку A, пристрій показує усміхнений значок.",steps:["buttonA","smile"],blocks:[{id:"smile",label:"показати значок: усмішка",tag:"Основні",color:COLORS.basic},{id:"buttonB",label:"коли натиснуто кнопку B",tag:"Ввід",color:COLORS.input},{id:"buttonA",label:"коли натиснуто кнопку A",tag:"Ввід",color:COLORS.input},{id:"clear",label:"очистити екран",tag:"Основні",color:COLORS.basic}],hint:"Спочатку має бути подія натискання A, а всередині неї команда показу значка.",success:"Виконано! Тепер усмішка з'явиться після натискання кнопки A."}
+ ]},
+ {title:"Цех анімації",subtitle:"Повторення команд і затримка",icon:"↻",color:"#b69cff",tasks:[
+  {title:"Повтори чотири рази",type:"choice",prompt:"Потрібно виконати одну й ту саму команду чотири рази. Який блок циклу обрати?",options:[{label:"повторити 4 рази",tag:"Цикли",color:COLORS.loops,correct:true},{label:"постійно",tag:"Цикли",color:COLORS.loops},{label:"якщо ... то",tag:"Логіка",color:COLORS.logic}],hint:"Обери цикл, у якому можна вказати точну кількість повторень.",success:"Вірно! Цикл «повторити» виконує вкладені команди задану кількість разів."},
+  {title:"Створи анімацію",type:"sequence",prompt:"Збери просту анімацію, яка постійно повторюється: показати серце, зачекати 500 мс, очистити екран. Почни з блоку циклу.",steps:["forever","heart","pause","clear"],blocks:[{id:"pause",label:"пауза: 500 мс",tag:"Основні",color:COLORS.basic},{id:"forever",label:"постійно",tag:"Цикли",color:COLORS.loops},{id:"clear",label:"очистити екран",tag:"Основні",color:COLORS.basic},{id:"showNumber",label:"показати число 8",tag:"Основні",color:COLORS.basic},{id:"heart",label:"показати значок: серце",tag:"Основні",color:COLORS.basic}],hint:"Блок «постійно» має містити всі команди анімації. Порядок усередині: зображення, пауза, очищення.",success:"Анімація готова! Цикл «постійно» знову й знову виконує три команди."},
+  {title:"Керуй швидкістю",type:"choice",prompt:"Анімація змінюється надто швидко. Який блок допоможе зробити паузу між кадрами?",options:[{label:"пауза (мс)",tag:"Основні",color:COLORS.basic,correct:true},{label:"очистити екран",tag:"Основні",color:COLORS.basic},{label:"показати число",tag:"Основні",color:COLORS.basic}],hint:"Назва цього блоку підказує, що він зупиняє виконання команд на певний час.",success:"Так! Збільшення значення паузи робить зміну кадрів повільнішою."}
+ ]},
+ {title:"Датчики та сигнали",subtitle:"Рух і бездротові повідомлення",icon:"⌁",color:"#82dfa5",tasks:[
+  {title:"Реакція на струшування",type:"choice",prompt:"Потрібно, щоб micro:bit виконав команду, коли його струснули. Яку подію використати?",options:[{label:"коли відбувається струшування",tag:"Ввід",color:COLORS.input,correct:true},{label:"коли натиснуто кнопку A",tag:"Ввід",color:COLORS.input},{label:"під час запуску",tag:"Основні",color:COLORS.basic}],hint:"Це подія з категорії «Ввід» (Input), пов'язана з рухом пристрою.",success:"Саме так! Акселерометр визначає струшування та запускає команди."},
+  {title:"Струсни й усміхнись",type:"sequence",prompt:"Збери алгоритм: коли micro:bit струснули, на екрані з'являється усмішка.",steps:["shake","smile"],blocks:[{id:"buttonA",label:"коли натиснуто A",tag:"Ввід",color:COLORS.input},{id:"smile",label:"показати значок: усмішка",tag:"Основні",color:COLORS.basic},{id:"shake",label:"коли відбувається струшування",tag:"Ввід",color:COLORS.input},{id:"forever",label:"постійно",tag:"Цикли",color:COLORS.loops}],hint:"Подія струшування має бути першою, а команда показу усмішки — виконуватися після неї.",success:"Готово! Пристрій реагуватиме на струшування усмішкою."},
+  {title:"Передай число",type:"choice",prompt:"Два пристрої micro:bit мають обмінятися числом без дротів. Який блок надсилає число через радіозв'язок?",options:[{label:"радіо: надіслати число 7",tag:"Радіо",color:COLORS.radio,correct:true},{label:"показати число 7",tag:"Основні",color:COLORS.basic},{label:"пауза 7 мс",tag:"Основні",color:COLORS.basic}],hint:"Шукай блок у категорії «Радіо» (Radio). Обидва пристрої мають використовувати однакову радіогрупу.",success:"Правильно! Блок надсилає число іншому micro:bit у тій самій радіогрупі."}
+ ]}
+];
+const total=zones.reduce((n,z)=>n+z.tasks.length,0);
+let state={started:false,name:"",completed:[],screen:"start",zone:0,task:0,draft:[],notice:"",noticeType:"bad"};
+function load(){
+ try{const raw=localStorage.getItem(KEY);if(raw){const x=JSON.parse(raw);if(x&&typeof x==="object"){state.started=!!x.started;state.name=typeof x.name==="string"?x.name:"";state.completed=Array.isArray(x.completed)?x.completed.slice(0,total).map(Boolean):[];state.screen=state.started?"map":"start";}}}catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({started:state.started,name:state.name,completed:state.completed}));}catch(e){}}
+function esc(value){return String(value).replace(/[&<>"']/g,function(ch){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]);});}
+function flatIndex(z,t){let n=t;for(let i=0;i<z;i++)n+=zones[i].tasks.length;return n;}
+function completedCount(){return state.completed.filter(Boolean).length;}
+function zoneCount(z){return zones[z].tasks.reduce((n,t,i)=>n+(state.completed[flatIndex(z,i)]?1:0),0);}
+function unlockedZone(){let n=0;for(let i=0;i<zones.length;i++){if(zoneCount(i)===zones[i].tasks.length)n=i+1;else break;}return Math.min(n,zones.length-1);}
+function pct(){return Math.round(completedCount()/total*100);}
+function scoreText(){return completedCount()+" / "+total;}
+function updateTop(){const el=document.getElementById("topScore");if(el)el.textContent="✦ "+scoreText()+" балів";}
+function render(){
+ updateTop();
+ const root=document.getElementById("app");
+ if(!state.started){root.innerHTML=renderStart();bindStart();return;}
+ if(state.screen==="task"){root.innerHTML=renderTask();bindTask();return;}
+ if(state.screen==="success"){root.innerHTML=renderSuccess();bindSuccess();return;}
+ if(state.screen==="result"){root.innerHTML=renderResult();bindResult();return;}
+ root.innerHTML=renderMap();bindMap();
+}
+function ledArt(){let lit=[0,2,4,6,8,10,12,14,16,18,20,22,24];let s="";for(let i=0;i<25;i++)s+='<span class="led '+(lit.indexOf(i)>=0?"":"off")+'"></span>';return s;}
+function renderStart(){
+ return '<section class="panel hero"><div><div class="eyebrow"><span class="dot"></span> цифрова майстерня · місія розпочинається</div><h1>Операція <span>micro:bit</span></h1><p class="lead">Запусти пристрій, запрограмуй його реакції та передай сигнал. На тебе чекають чотири локації й дванадцять інтерактивних завдань у MakeCode.</p><div class="meta-row"><span class="meta">▦ 12 завдань</span><span class="meta">⌁ 4 локації</span><span class="meta">◷ 20–25 хв</span><span class="meta">▣ лише блоки MakeCode</span></div><div class="input-wrap"><label for="playerName">Ім’я учасника</label><input id="playerName" class="name-input" maxlength="40" autocomplete="name" placeholder="Введи своє ім’я" value="'+esc(state.name)+'"></div><button class="primary-btn" id="startBtn">Розпочати місію&nbsp; →</button><div class="helper">Потрібно обирати готові блоки та складати з них алгоритми. Друкувати програмний код не потрібно.</div></div><div class="device-wrap"><div class="device"><div class="led-grid">'+ledArt()+'</div><div class="device-label">MICRO:BIT</div><div class="device-caption">5 × 5 світлодіодів</div></div></div></section>';
+}
+function bindStart(){
+ const input=document.getElementById("playerName");
+ const btn=document.getElementById("startBtn");
+ input.addEventListener("input",function(){state.name=input.value;});
+ btn.addEventListener("click",function(){const name=input.value.trim();if(!name){input.focus();input.setCustomValidity("Введи своє ім’я, щоб розпочати.");input.reportValidity();return;}input.setCustomValidity("");state.name=name;state.started=true;state.screen="map";save();render();});
+ input.addEventListener("keydown",function(e){if(e.key==="Enter")btn.click();});
+}
+function renderMap(){
+ let cards="";
+ for(let i=0;i<zones.length;i++){
+  const z=zones[i],done=zoneCount(i),locked=i>unlockedZone(),complete=done===z.tasks.length;
+  const status=complete?"Завершено":locked?"Закрито":done?"У процесі":"Відкрита";
+  cards+='<button class="zone-card" style="--zone:'+z.color+'" data-zone="'+i+'" '+(locked?"disabled":"")+'><div><div class="zone-top"><span class="zone-icon">'+z.icon+'</span><span class="zone-status">'+status+'</span></div><h3>'+z.title+'</h3><p>'+z.subtitle+'</p></div><div class="zone-foot"><span>'+done+' / '+z.tasks.length+' завдань</span><span class="zone-mini-track"><span style="width:'+(done/z.tasks.length*100)+'%"></span></span></div></button>';
+ }
+ return '<div class="page-head"><div><div class="eyebrow"><span class="dot"></span> карта місії · '+esc(state.name)+'</div><h2>Обери локацію</h2><p>Виконуй завдання по черзі. Наступна локація відкриється після завершення попередньої.</p></div><div class="progress-card"><div class="progress-label"><span>Загальний прогрес</span><strong>'+scoreText()+'</strong></div><div class="progress-track"><div class="progress-fill" style="width:'+pct()+'%"></div></div><div class="progress-label" style="margin:8px 0 0"><span>Виконано</span><strong>'+pct()+'%</strong></div></div></div><div class="map-grid">'+cards+'</div><div class="task-bottom"><span class="task-count">Усього завдань: '+total+'</span><button class="secondary-btn" id="resultBtn">🏆 Мій результат</button></div>';
+}
+function bindMap(){
+ document.querySelectorAll("[data-zone]").forEach(function(btn){btn.addEventListener("click",function(){const z=Number(btn.getAttribute("data-zone"));if(z<=unlockedZone())openZone(z);});});
+ document.getElementById("resultBtn").addEventListener("click",function(){state.screen="result";render();});
+}
+function openZone(z){
+ state.zone=z;state.draft=[];state.notice="";state.screen="task";
+ let first=0;while(first<zones[z].tasks.length&&state.completed[flatIndex(z,first)])first++;
+ state.task=first;render();
+}
+function renderTask(){
+ const z=zones[state.zone],t=z.tasks[state.task],index=flatIndex(state.zone,state.task);
+ const taskCount=zoneCount(state.zone),taskNum=state.task+1;
+ let content="";
+ if(t.type==="choice"){
+  content='<div class="choices">';
+  t.options.forEach(function(o,i){content+='<button class="choice" data-choice="'+i+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span class="choice-copy"><span class="block-tag" style="--block-color:'+o.color+'">'+o.tag+'</span><span class="choice-label">'+o.label+'</span></span></button>';});
+  content+='</div>';
+ }else{
+  const slots=t.steps.map(function(id,i){const chosen=state.draft[i];let label="Крок "+(i+1);if(chosen){const found=t.blocks.find(function(b){return b.id===chosen;});label=found?found.label:label;}return '<div class="sequence-slot '+(chosen?"filled":"")+'">'+esc(label)+'</div>';}).join("");
+  content='<div class="sequence-area"><div class="sequence-head"><strong>Твоя послідовність</strong><span>'+state.draft.length+' / '+t.steps.length+' блоків</span></div><div class="sequence-slots">'+slots+'</div><div class="sequence-tools"><span class="task-count">Обирай блоки в потрібному порядку</span><button class="ghost-btn" id="clearDraft" type="button">Скинути</button></div></div><div class="block-grid">';
+  t.blocks.forEach(function(b){content+='<button class="block-choice" data-block="'+b.id+'" style="--block-color:'+b.color+'"><small>'+b.tag+'</small>'+b.label+'</button>';});
+  content+='</div>';
+ }
+ const notice=state.notice?'<div class="feedback show '+state.noticeType+'">'+esc(state.notice)+'</div>':'<div class="feedback" id="feedback"></div>';
+ return '<section class="panel task-panel"><div class="back-row"><button class="back-link" id="backMap">← До карти</button><span class="task-count">'+z.title+' · '+taskNum+' з '+z.tasks.length+'</span></div><div class="task-kicker">Локація '+(state.zone+1)+' з '+zones.length+' · завдання '+(index+1)+' з '+total+'</div><h2 class="task-title">'+t.title+'</h2><p class="task-prompt">'+t.prompt+'</p><div class="note"><span>✦</span><div><strong>Завдання:</strong> використовуй блоки MakeCode. Вибери відповідь або склади послідовність блоків.</div></div>'+content+notice+'<details class="hint"><summary>Потрібна підказка?</summary><p>'+t.hint+'</p></details><div class="task-bottom"><span class="task-count">У цій локації: '+taskCount+' / '+z.tasks.length+' виконано</span><span class="task-count">✦ '+scoreText()+' балів</span></div></section>';
+}
+function bindTask(){
+ document.getElementById("backMap").addEventListener("click",function(){state.screen="map";state.draft=[];state.notice="";render();});
+ const task=zones[state.zone].tasks[state.task];
+ if(task.type==="choice"){
+  document.querySelectorAll("[data-choice]").forEach(function(btn){btn.addEventListener("click",function(){const i=Number(btn.getAttribute("data-choice"));if(task.options[i].correct){completeTask();}else{state.notice="Цей варіант не підходить. Переглянь підказку та спробуй ще раз.";state.noticeType="bad";render();}});});
+ }else{
+  document.querySelectorAll("[data-block]").forEach(function(btn){btn.addEventListener("click",function(){const id=btn.getAttribute("data-block");const expected=task.steps[state.draft.length];if(id!==expected){state.draft=[];state.notice="Цей блок поки не підходить. Послідовність очищено, спробуй ще раз.";state.noticeType="bad";render();return;}state.draft.push(id);state.notice="Правильно! Блок додано до послідовності.";state.noticeType="good";if(state.draft.length===task.steps.length){completeTask();}else{render();}});});
+  document.getElementById("clearDraft").addEventListener("click",function(){state.draft=[];state.notice="Послідовність очищено.";state.noticeType="bad";render();});
+ }
+}
+function completeTask(){
+ const idx=flatIndex(state.zone,state.task);
+ state.completed[idx]=true;state.notice="";state.draft=[];state.screen="success";save();render();
+}
+function renderSuccess(){
+ const z=zones[state.zone],t=z.tasks[state.task],isZoneDone=zoneCount(state.zone)===z.tasks.length;
+ const isAllDone=completedCount()===total;
+ let buttonText=isAllDone?"Переглянути результат →":isZoneDone?"Повернутися до карти →":"Наступне завдання →";
+ return '<section class="panel success-panel"><div class="success-icon">✓</div><div class="eyebrow">завдання виконано</div><h2>Чудова робота!</h2><p><strong>'+t.success+'</strong><br><br>Отримано 1 бал. Загальний результат: <strong>'+scoreText()+'</strong>.</p><button class="primary-btn" id="continueBtn">'+buttonText+'</button></section>';
+}
+function bindSuccess(){
+ document.getElementById("continueBtn").addEventListener("click",function(){
+  if(completedCount()===total){state.screen="result";render();return;}
+  if(zoneCount(state.zone)===zones[state.zone].tasks.length){state.screen="map";render();return;}
+  state.task=0;while(state.task<zones[state.zone].tasks.length&&state.completed[flatIndex(state.zone,state.task)])state.task++;
+  state.screen="task";state.draft=[];state.notice="";render();
+ });
+}
+function renderResult(){
+ let rows="";zones.forEach(function(z,i){rows+='<div class="result-zone"><strong>'+z.icon+' '+z.title+'</strong><span>'+zoneCount(i)+' з '+z.tasks.length+' завдань виконано</span></div>';});
+ const done=completedCount(),all=done===total;
+ return '<section class="panel result-hero"><div class="eyebrow">підсумок місії</div><div class="result-score">'+done+' / '+total+'</div><div class="result-caption">балів · '+esc(state.name)+'</div><p style="color:#c7d5ec;line-height:1.6;margin:20px auto 0;max-width:570px">'+(all?"Усі завдання виконано! Ти впевнено працюєш із блоками MakeCode.": "Твій прогрес збережено. Можна продовжити місію з будь-якої відкритої локації.")+'</p></section><div class="result-zones">'+rows+'</div><div class="result-actions"><button class="primary-btn" id="backToMap">← До карти</button><button class="secondary-btn" id="downloadCsv">Завантажити результат CSV</button><button class="secondary-btn" id="resetQuest">Почати спочатку</button></div>';
+}
+function bindResult(){
+ document.getElementById("backToMap").addEventListener("click",function(){state.screen="map";render();});
+ document.getElementById("downloadCsv").addEventListener("click",downloadCsv);
+ document.getElementById("resetQuest").addEventListener("click",function(){if(confirm("Скинути всі відповіді та почати місію спочатку?")){state={started:false,name:"",completed:[],screen:"start",zone:0,task:0,draft:[],notice:"",noticeType:"bad"};try{localStorage.removeItem(KEY);}catch(e){}render();}});
+}
+function downloadCsv(){
+ const rows=[["Ім'я",state.name],["Результат",completedCount()+" / "+total],["Відсоток",pct()+"%"],["Локація","Виконано"]];
+ zones.forEach(function(z,i){rows.push([z.title,zoneCount(i)+" / "+z.tasks.length]);});
+ const csv="\uFEFF"+rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(";");}).join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="microbit-misiya-rezultat.csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+load();render();
+})();
+</script>
+</body>
+</html>
